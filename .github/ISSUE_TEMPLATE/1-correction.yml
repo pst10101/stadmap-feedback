@@ -1,0 +1,49 @@
+name: 잘못된 정보 수정
+description: 틀린 역·출구·위치, 개찰구 안/밖, 게시 기간, 지도 핀 위치 등을 알려 주세요.
+title: "[수정] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **이 글은 누구나 볼 수 있습니다.** 사진에 다른 사람 얼굴이 알아볼 수 있게 나오지 않게 해 주세요.
+  - type: input
+    id: item
+    attributes:
+      label: 어느 광고인가요?
+      description: 사이트에 보이는 멤버 이름과 역 이름을 적어 주세요.
+      placeholder: "예: 시즈키 토아 — 고속터미널역 7호선"
+    validations:
+      required: true
+  - type: dropdown
+    id: field
+    attributes:
+      label: 무엇이 틀렸나요?
+      multiple: true
+      options:
+        - 역 / 호선
+        - 출구 번호
+        - 위치 설명
+        - 개찰구 안/밖
+        - 게시 기간
+        - 지도 핀 위치
+        - 멤버 / 광고 내용
+        - 출처 링크
+        - 그 밖의 것
+    validations:
+      required: true
+  - type: textarea
+    id: right
+    attributes:
+      label: 어떻게 고쳐야 하나요?
+      description: 직접 보고 오셨다면 언제 봤는지도 적어 주세요. 사진을 끌어다 놓으면 첨부됩니다.
+      placeholder: "예: 개찰구를 통과한 뒤 7호선 타는 곳 쪽 벽에 있습니다. (12월 3일에 봄)"
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: 근거가 되는 주소 (선택)
+      description: 광고팀 공지, 텀블벅, 갤러리 글 등
+      placeholder: "https://"
+    validations:
+      required: false

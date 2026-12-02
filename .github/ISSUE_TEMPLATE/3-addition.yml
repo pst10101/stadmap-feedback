@@ -1,0 +1,62 @@
+name: 새 광고 제보
+description: 사이트에 빠진 생일광고를 알려 주세요.
+title: "[제보] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **이 글은 누구나 볼 수 있습니다.**
+        광고팀 공지, 텀블벅, 갤러리 글처럼 **확인할 수 있는 출처**가 꼭 필요합니다. 모르는 칸은 비워 두세요.
+  - type: input
+    id: member
+    attributes:
+      label: 멤버
+      placeholder: "예: 하나요 히요리"
+    validations:
+      required: true
+  - type: input
+    id: station
+    attributes:
+      label: 역 / 호선
+      placeholder: "예: 홍대입구역 2호선"
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: 출구와 위치
+      placeholder: "예: 9번 출구 쪽 개찰구 앞 벽면"
+    validations:
+      required: false
+  - type: dropdown
+    id: fare
+    attributes:
+      label: 개찰구 안인가요, 밖인가요?
+      options:
+        - 모름
+        - 개찰구 밖 (카드를 찍지 않아도 볼 수 있음)
+        - 개찰구 안 (카드를 찍고 들어가야 볼 수 있음)
+    validations:
+      required: true
+  - type: input
+    id: dates
+    attributes:
+      label: 게시 기간
+      placeholder: "예: 2027-01-01 ~ 2027-01-31"
+    validations:
+      required: false
+  - type: input
+    id: source
+    attributes:
+      label: 출처 주소
+      description: 광고팀 공지, 텀블벅, 갤러리 글 등
+      placeholder: "https://"
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 확인
+      options:
+        - label: 확인할 수 있는 출처가 있는 정보이고, 사진에 다른 사람 얼굴이 알아볼 수 있게 나오지 않습니다.
+          required: true
